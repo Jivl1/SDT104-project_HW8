@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UGLY PAGE OF DOOM</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Papyrus&display=swap');
+
+    :root {
+      --spin: spin 0.4s linear infinite;
+      --shake: shake 0.1s linear infinite;
+    }
+
+    @keyframes spin       { to { transform: rotate(360deg); } }
+    @keyframes spinReverse{ to { transform: rotate(-360deg); } }
+    @keyframes shake      { 0%,100%{transform:translate(0,0)} 25%{transform:translate(-6px,4px)} 75%{transform:translate(6px,-4px)} }
+    @keyframes pulse      { 0%,100%{transform:scale(1)} 50%{transform:scale(1.4)} }
+    @keyframes colorCycle {
+      0%   { background: #ff0000; }
+      14%  { background: #ff7f00; }
+      28%  { background: #ffff00; }
+      42%  { background: #00ff00; }
+      57%  { background: #0000ff; }
+      71%  { background: #8b00ff; }
+      85%  { background: #ff00ff; }
+      100% { background: #ff0000; }
+    }
+    @keyframes textColorCycle {
+      0%   { color: lime; }
+      25%  { color: magenta; }
+      50%  { color: cyan; }
+      75%  { color: yellow; }
+      100% { color: lime; }
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%     { transform: translateY(-40px); }
+    }
+    @keyframes skewCrazy {
+      0%   { transform: skewX(0deg) skewY(0deg); }
+      25%  { transform: skewX(20deg) skewY(10deg); }
+      50%  { transform: skewX(-20deg) skewY(-15deg); }
+      75%  { transform: skewX(15deg) skewY(-10deg); }
+      100% { transform: skewX(0deg) skewY(0deg); }
+    }
+    @keyframes slideLR {
+      0%,100% { transform: translateX(0); }
+      50%     { transform: translateX(60vw); }
+    }
+    @keyframes fadeInOut {
+      0%,100% { opacity: 1; }
+      50%     { opacity: 0; }
+    }
+    @keyframes grow {
+      0%,100% { transform: scale(0.3); }
+      50%     { transform: scale(2); }
+    }
+    @keyframes wiggle {
+      0%,100% { transform: rotate(0deg); }
+      25%     { transform: rotate(20deg); }
+      75%     { transform: rotate(-20deg); }
+    }
+    @keyframes rainbowBorder {
+      0%   { border-color: red; }
+      33%  { border-color: lime; }
+      66%  { border-color: blue; }
+      100% { border-color: red; }
+    }
+    @keyframes textShadowFlash {
+      0%,100% { text-shadow: 4px 4px 0 red, -4px -4px 0 blue; }
+      50%     { text-shadow: -8px 8px 0 lime, 8px -8px 0 magenta; }
+    }
+    @keyframes backgroundMove {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes blurPulse {
+      0%,100% { filter: blur(0px); }
+      50%     { filter: blur(6px); }
+    }
+    @keyframes marqueeLeft {
+      from { transform: translateX(100vw); }
+      to   { transform: translateX(-100%); }
+    }
+    @keyframes zoomRotate {
+      0%   { transform: scale(1) rotate(0deg); }
+      50%  { transform: scale(1.8) rotate(180deg); }
+      100% { transform: scale(1) rotate(360deg); }
+    }
+    @keyframes hueRotate {
+      to { filter: hue-rotate(360deg); }
+    }
+    @keyframes typing {
+      from { width: 0; }
+      to   { width: 100%; }
+    }
+    @keyframes blink {
+      0%,100% { border-color: transparent; }
+      50%     { border-color: lime; }
+    }
+    @keyframes flipY {
+      0%,100% { transform: rotateY(0deg); }
+      50%     { transform: rotateY(180deg); }
+    }
+    @keyframes stretchX {
+      0%,100% { transform: scaleX(1); }
+      50%     { transform: scaleX(3); }
+    }
+    @keyframes spaghetti {
+      0%   { border-radius: 0% 100% 0% 100% / 100% 0% 100% 0%; }
+      25%  { border-radius: 100% 0% 100% 0% / 0% 100% 0% 100%; }
+      50%  { border-radius: 50% 50% 50% 50%; }
+      75%  { border-radius: 20% 80% 70% 30% / 60% 40% 80% 20%; }
+      100% { border-radius: 0% 100% 0% 100% / 100% 0% 100% 0%; }
+    }
+    @keyframes orbit {
+      from { transform: rotate(0deg) translateX(80px) rotate(0deg); }
+      to   { transform: rotate(360deg) translateX(80px) rotate(-360deg); }
+    }
+    @keyframes neonFlicker {
+      0%,19%,21%,23%,25%,54%,56%,100% { opacity: 1; text-shadow: 0 0 10px #fff, 0 0 20px #ff4da6, 0 0 40px #ff4da6; }
+      20%,24%,55% { opacity: 0.4; text-shadow: none; }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Comic Neue', cursive;
+      background: #111;
+      animation: colorCycle 2s linear infinite;
+      overflow-x: hidden;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff0' stroke='%23f0f' stroke-width='3'/%3E%3C/svg%3E") 16 16, auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px;
+      background: linear-gradient(270deg, #ff0080, #00ffff, #ff8800, #00ff00);
+      background-size: 600% 600%;
+      animation: backgroundMove 1.5s ease infinite;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 8vw, 6rem);
+      font-weight: 900;
+      animation: shake 0.12s linear infinite, textColorCycle 0.5s linear infinite, textShadowFlash 0.3s linear infinite;
+      letter-spacing: -2px;
+    }
+
+    header p {
+      font-size: 1.4rem;
+      animation: bounce 0.6s ease infinite, textColorCycle 0.8s linear infinite reverse;
+    }
+
+    .marquee-wrap {
+      overflow: hidden;
+      background: #000;
+      border-top: 6px solid;
+      border-bottom: 6px solid;
+      animation: rainbowBorder 0.4s linear infinite;
+      padding: 10px 0;
+    }
+    .marquee-text {
+      display: inline-block;
+      white-space: nowrap;
+      font-size: 1.5rem;
+      font-weight: 700;
+      animation: marqueeLeft 4s linear infinite, textColorCycle 1s linear infinite;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 20px;
+    }
+
+    .card {
+      padding: 20px;
+      border: 6px solid lime;
+      text-align: center;
+      font-size: 1.1rem;
+      color: #fff;
+      position: relative;
+      transition: all 0.1s ease;
+      animation: rainbowBorder 0.5s linear infinite;
+    }
+    .card:hover {
+      transform: scale(1.3) rotate(15deg);
+      background: red;
+      filter: invert(1);
+    }
+
+    .card-1 { animation: spin 1s linear infinite, colorCycle 1s linear infinite; }
+    .card-2 { animation: bounce 0.4s ease infinite, colorCycle 0.8s linear infinite reverse; }
+    .card-3 { animation: skewCrazy 0.8s ease-in-out infinite; background: blue; }
+    .card-4 { animation: pulse 0.3s ease infinite; background: magenta; }
+    .card-5 { animation: wiggle 0.4s ease infinite, colorCycle 1.2s linear infinite; }
+    .card-6 { animation: spaghetti 1s ease infinite, colorCycle 0.6s linear infinite reverse; }
+
+    .emoji-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 20px;
+      background: #000;
+      flex-wrap: wrap;
+    }
+    .e1 { font-size: 3rem; animation: spin 0.3s linear infinite; }
+    .e2 { font-size: 4rem; animation: spinReverse 0.5s linear infinite, bounce 0.5s ease infinite; }
+    .e3 { font-size: 2rem; animation: zoomRotate 1s ease infinite; }
+    .e4 { font-size: 5rem; animation: shake 0.1s linear infinite; }
+    .e5 { font-size: 3.5rem; animation: stretchX 0.6s ease infinite; }
+    .e6 { font-size: 2.5rem; animation: flipY 0.8s ease infinite; }
+
+    .neon-section {
+      background: #000;
+      padding: 30px;
+      text-align: center;
+      animation: blurPulse 0.5s ease infinite;
+    }
+    .neon-title {
+      font-size: clamp(1.5rem, 5vw, 4rem);
+      color: #fff;
+      animation: neonFlicker 1.5s linear infinite;
+    }
+
+    .slider-box {
+      width: 80px;
+      height: 80px;
+      background: orange;
+      margin: 20px 0;
+      animation: slideLR 2s ease-in-out infinite, colorCycle 1s linear infinite;
+      border-radius: 50%;
+    }
+
+    .orbit-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 200px;
+      background: #1a0030;
+      position: relative;
+    }
+    .orbit-center {
+      width: 40px; height: 40px;
+      background: yellow;
+      border-radius: 50%;
+      animation: spin 0.5s linear infinite;
+      position: relative;
+      z-index: 1;
+    }
+    .orbit-planet {
+      width: 20px; height: 20px;
+      background: cyan;
+      border-radius: 50%;
+      position: absolute;
+      animation: orbit 1s linear infinite;
+    }
+    .orbit-planet:nth-child(2) { animation-duration: 1.5s; background: magenta; animation-delay: -0.5s; }
+    .orbit-planet:nth-child(3) { animation-duration: 0.7s; background: lime; animation-delay: -0.2s; }
+
+    .type-wrap {
+      background: #000;
+      padding: 30px;
+      text-align: center;
+    }
+    .typing-text {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 4px solid lime;
+      font-size: 1.5rem;
+      color: lime;
+      animation: typing 3s steps(30) infinite alternate, blink 0.5s step-end infinite;
+    }
+
+    .hue-box {
+      margin: 20px auto;
+      width: 200px; height: 200px;
+      background: conic-gradient(red, orange, yellow, lime, cyan, blue, violet, red);
+      border-radius: 50%;
+      animation: hueRotate 1s linear infinite, spin 2s linear infinite;
+    }
+
+    .grow-box {
+      margin: 20px auto;
+      width: 80px; height: 80px;
+      background: red;
+      animation: grow 0.5s ease infinite, colorCycle 0.6s linear infinite;
+    }
+
+    footer {
+      background: #000;
+      padding: 20px;
+      text-align: center;
+      animation: colorCycle 0.8s linear infinite, shake 0.1s linear infinite;
+    }
+    footer p {
+      font-size: 1.2rem;
+      color: #fff;
+      animation: spin 0.5s linear infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>⚠️ WELCOME TO CHAOS ⚠️</h1>
+    <p>your eyes will never be the same</p>
+  </header>
+
+  <div class="marquee-wrap">
+    <span class="marquee-text">
+      🔥 THIS PAGE IS UGLY ON PURPOSE 🔥 &nbsp;&nbsp;&nbsp;
+      💀 CSS TRANSITIONS EVERYWHERE 💀 &nbsp;&nbsp;&nbsp;
+      🌈 ANIMATIONS HAVE NO MERCY 🌈 &nbsp;&nbsp;&nbsp;
+      😵 SDT 104 HW8 – UGLY PAGE CHALLENGE 😵 &nbsp;&nbsp;&nbsp;
+    </span>
+  </div>
+
+  <div class="emoji-row">
+    <span class="e1">🤯</span>
+    <span class="e2">💥</span>
+    <span class="e3">🌀</span>
+    <span class="e4">👁️</span>
+    <span class="e5">🎆</span>
+    <span class="e6">👾</span>
+  </div>
+
+  <div class="grid">
+    <div class="card card-1">HOVER ME<br>I SPIN</div>
+    <div class="card card-2">BOUNCY<br>CARD</div>
+    <div class="card card-3">I AM<br>SKEWED</div>
+    <div class="card card-4">PULSING<br>HORROR</div>
+    <div class="card card-5">WIGGLY<br>NIGHTMARE</div>
+    <div class="card card-6">BLOB<br>CREATURE</div>
+  </div>
+
+  <div class="neon-section">
+    <p class="neon-title">✨ NEON FLICKER TEXT ✨</p>
+
+    <div class="slider-box"></div>
+
+    <div class="orbit-wrap">
+      <div class="orbit-center">
+        <div class="orbit-planet"></div>
+        <div class="orbit-planet"></div>
+        <div class="orbit-planet"></div>
+      </div>
+    </div>
+
+    <div class="grow-box"></div>
+
+    <div class="hue-box"></div>
+  </div>
+
+  <div class="type-wrap">
+    <p class="typing-text">this text is being typed... forever...</p>
+  </div>
+
+  <div class="marquee-wrap">
+    <span class="marquee-text" style="animation-direction: reverse;">
+      🚨 DANGER: MAXIMUM CSS 🚨 &nbsp;&nbsp;&nbsp;
+      🎪 CIRCUS OF ANIMATIONS 🎪 &nbsp;&nbsp;&nbsp;
+      💫 YOUR BRAIN IS MELTING 💫 &nbsp;&nbsp;&nbsp;
+      🤡 SDT104 WAS HERE 🤡 &nbsp;&nbsp;&nbsp;
+    </span>
+  </div>
+
+  <footer>
+    <p>⬆️ made with ✨pain✨ and CSS ⬆️</p>
+  </footer>
+
+</body>
+</html>

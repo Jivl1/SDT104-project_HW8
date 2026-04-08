@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOID — Archive Drop 01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #f2f0eb;
+      --grey: #7a7a7a;
+      --accent: #d4ff00;
+      --border: 1px solid #2a2a2a;
+      --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.4; }
+    }
+    @keyframes revealLine {
+      from { width: 0; }
+      to   { width: 100%; }
+    }
+    @keyframes scanline {
+      from { top: -4px; }
+      to   { top: 100%; }
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--grey); }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: var(--border);
+      transition: padding var(--transition);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.15em;
+      color: var(--white);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .nav-logo:hover { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--grey);
+      text-decoration: none;
+      position: relative;
+      transition: color var(--transition);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      height: 1px;
+      width: 0;
+      background: var(--accent);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cart {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      border: 1px solid var(--white);
+      padding: 8px 20px;
+      transition: all var(--transition);
+    }
+    .nav-cart:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--black);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 26px;
+      height: 1.5px;
+      background: var(--white);
+      transition: all var(--transition);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 40px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 79px,
+          rgba(255,255,255,0.025) 79px,
+          rgba(255,255,255,0.025) 80px
+        );
+      pointer-events: none;
+    }
+
+    .hero-scanline {
+      position: absolute;
+      left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(transparent, rgba(212,255,0,0.08), transparent);
+      animation: scanline 6s linear infinite;
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      animation: fadeUp 1s ease 0.2s both;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 18vw, 18rem);
+      line-height: 0.88;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      animation: fadeUp 1s ease 0.4s both;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: var(--grey);
+      max-width: 420px;
+      line-height: 1.6;
+      margin-top: 28px;
+      animation: fadeUp 1s ease 0.6s both;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 36px;
+      background: var(--accent);
+      color: var(--black);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 16px 36px;
+      font-weight: 500;
+      transition: all var(--transition);
+      animation: fadeUp 1s ease 0.8s both;
+    }
+    .hero-cta:hover {
+      background: var(--white);
+      letter-spacing: 0.25em;
+    }
+    .hero-cta .arrow { transition: transform var(--transition); }
+    .hero-cta:hover .arrow { transform: translateX(6px); }
+
+    .hero-count {
+      position: absolute;
+      right: 40px;
+      bottom: 60px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: var(--grey);
+      writing-mode: vertical-rl;
+      animation: fadeUp 1.2s ease 1s both;
+    }
+    .hero-count span { color: var(--accent); animation: pulse 2s ease infinite; }
+
+    .ticker {
+      overflow: hidden;
+      border-top: var(--border);
+      border-bottom: var(--border);
+      padding: 14px 0;
+      background: var(--black);
+    }
+    .ticker-inner {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 18s linear infinite;
+    }
+    .ticker-inner span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+      padding: 0 40px;
+      color: var(--grey);
+      white-space: nowrap;
+    }
+    .ticker-inner span.accent { color: var(--accent); }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 60px 40px 32px;
+      border-bottom: var(--border);
+    }
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--grey);
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      letter-spacing: 0.04em;
+    }
+    .section-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .section-link:hover { color: var(--accent); }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-left: var(--border);
+    }
+
+    .product-card {
+      border-right: var(--border);
+      border-bottom: var(--border);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background var(--transition);
+    }
+    .product-card:hover { background: rgba(212,255,0,0.03); }
+
+    .product-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: #141414;
+      overflow: hidden;
+      position: relative;
+    }
+    .product-img::before {
+      content: attr(data-item);
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.04);
+      transition: transform var(--transition), color var(--transition);
+    }
+    .product-card:hover .product-img::before {
+      transform: scale(1.04);
+      color: rgba(212,255,0,0.08);
+    }
+
+    .product-img-inner {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #1a1a1a 0%, #0d0d0d 100%);
+      transition: transform var(--transition);
+    }
+    .product-card:hover .product-img-inner { transform: scale(1.04); }
+
+    .product-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      opacity: 0;
+      mix-blend-mode: multiply;
+      transition: opacity var(--transition);
+    }
+    .product-card:hover .product-overlay { opacity: 0.08; }
+
+    .product-tag {
+      position: absolute;
+      top: 16px; left: 16px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: var(--black);
+      padding: 4px 10px;
+      font-weight: 500;
+    }
+
+    .product-info {
+      padding: 20px 24px 28px;
+      border-top: var(--border);
+    }
+    .product-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.06em;
+      transition: color var(--transition);
+    }
+    .product-card:hover .product-name { color: var(--accent); }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .product-price {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--grey);
+    }
+    .product-add {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      background: none;
+      border: 1px solid #2a2a2a;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .product-add:hover { border-color: var(--accent); color: var(--accent); }
+
+    .manifesto {
+      padding: 100px 40px;
+      border-top: var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .manifesto-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+    }
+    .manifesto-title em { color: var(--accent); font-style: normal; display: block; }
+
+    .manifesto-body p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--grey);
+      margin-bottom: 20px;
+    }
+    .manifesto-body p strong { color: var(--white); font-weight: 400; }
+
+    .manifesto-line {
+      height: 1px;
+      background: var(--accent);
+      animation: revealLine 1.5s ease both;
+      margin: 32px 0;
+    }
+
+    .manifesto-stat { display: flex; gap: 40px; flex-wrap: wrap; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-top: 4px;
+    }
+
+    .categories {
+      border-top: var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-left: var(--border);
+    }
+    .cat-item {
+      border-right: var(--border);
+      border-bottom: var(--border);
+      padding: 40px 28px;
+      cursor: pointer;
+      transition: background var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .cat-item::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0;
+      width: 3px; height: 0;
+      background: var(--accent);
+      transition: height var(--transition);
+    }
+    .cat-item:hover { background: rgba(255,255,255,0.02); }
+    .cat-item:hover::before { height: 100%; }
+
+    .cat-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--grey);
+      letter-spacing: 0.2em;
+      margin-bottom: 28px;
+    }
+    .cat-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.08em;
+      transition: color var(--transition);
+    }
+    .cat-item:hover .cat-name { color: var(--accent); }
+    .cat-count {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--grey);
+      margin-top: 8px;
+    }
+
+    .newsletter {
+      border-top: var(--border);
+      padding: 80px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 28px;
+    }
+    .newsletter-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .newsletter-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      letter-spacing: 0.04em;
+    }
+    .newsletter-sub {
+      font-size: 0.95rem;
+      color: var(--grey);
+      max-width: 380px;
+      line-height: 1.7;
+    }
+    .newsletter-form { display: flex; gap: 0; width: 100%; max-width: 480px; }
+    .newsletter-input {
+      flex: 1;
+      background: transparent;
+      border: 1px solid #2a2a2a;
+      border-right: none;
+      padding: 14px 20px;
+      color: var(--white);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    .newsletter-input:focus { border-color: var(--accent); }
+    .newsletter-input::placeholder { color: var(--grey); }
+    .newsletter-btn {
+      background: var(--accent);
+      color: var(--black);
+      border: none;
+      padding: 14px 28px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all var(--transition);
+    }
+    .newsletter-btn:hover { background: var(--white); letter-spacing: 0.2em; }
+
+    footer {
+      border-top: var(--border);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 24px;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.1em;
+      color: var(--white);
+    }
+    .footer-copy {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--grey);
+      text-align: center;
+    }
+    .footer-links { display: flex; gap: 24px; list-style: none; }
+    .footer-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--white); }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--black);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+      gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--accent); }
+    .mobile-close {
+      position: absolute;
+      top: 24px; right: 28px;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1024px) {
+      .products { grid-template-columns: repeat(2, 1fr); }
+      .categories { grid-template-columns: repeat(2, 1fr); }
+      .manifesto { grid-template-columns: 1fr; gap: 36px; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links, .nav-cart { display: none; }
+      .nav-toggle { display: flex; }
+      .hero { padding: 0 20px 50px; }
+      .hero-count { display: none; }
+      .section-header { padding: 40px 20px 24px; flex-wrap: wrap; gap: 12px; }
+      .products { grid-template-columns: 1fr; }
+      .manifesto { padding: 60px 20px; }
+      .categories { grid-template-columns: repeat(2, 1fr); }
+      .newsletter { padding: 60px 20px; }
+      .newsletter-form { flex-direction: column; }
+      .newsletter-input { border-right: 1px solid #2a2a2a; }
+      footer { grid-template-columns: 1fr; text-align: center; }
+      .footer-links { justify-content: center; flex-wrap: wrap; }
+      .footer-logo { text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .categories { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">VOID</a>
+    <ul class="nav-links">
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#" class="nav-cart">Cart (0)</a>
+    <button class="nav-toggle" onclick="document.querySelector('.mobile-menu').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu">
+    <button class="mobile-close" onclick="document.querySelector('.mobile-menu').classList.remove('open')">✕</button>
+    <a href="#collection" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Collection</a>
+    <a href="#about"      onclick="document.querySelector('.mobile-menu').classList.remove('open')">About</a>
+    <a href="#categories" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Categories</a>
+    <a href="#contact"    onclick="document.querySelector('.mobile-menu').classList.remove('open')">Contact</a>
+  </div>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-scanline"></div>
+    <p class="hero-eyebrow">— Archive Drop 01 · Limited Release</p>
+    <h1 class="hero-title">VOID</h1>
+    <p class="hero-sub">
+      Garments for those who exist between spaces. Deconstructed silhouettes, industrial-grade materials, zero compromise.
+    </p>
+    <a href="#collection" class="hero-cta">
+      Enter the archive <span class="arrow">→</span>
+    </a>
+    <p class="hero-count"><span>●</span> &nbsp;DROP LIVE</p>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-inner">
+      <span>ARCHIVE DROP 01</span><span class="accent">✦</span>
+      <span>LIMITED EDITION</span><span class="accent">✦</span>
+      <span>SHIPS WORLDWIDE</span><span class="accent">✦</span>
+      <span>ZERO COMPROMISE</span><span class="accent">✦</span>
+      <span>DECONSTRUCTED FORM</span><span class="accent">✦</span>
+      <span>ARCHIVE DROP 01</span><span class="accent">✦</span>
+      <span>LIMITED EDITION</span><span class="accent">✦</span>
+      <span>SHIPS WORLDWIDE</span><span class="accent">✦</span>
+      <span>ZERO COMPROMISE</span><span class="accent">✦</span>
+      <span>DECONSTRUCTED FORM</span><span class="accent">✦</span>
+    </div>
+  </div>
+
+  <section id="collection">
+    <div class="section-header">
+      <p class="section-label">02 — New Arrivals</p>
+      <h2 class="section-title">Drop 01</h2>
+      <a href="#" class="section-link">View all →</a>
+    </div>
+    <div class="products">
+      <article class="product-card">
+        <div class="product-img" data-item="01"><div class="product-img-inner"></div><div class="product-overlay"></div><span class="product-tag">New</span></div>
+        <div class="product-info">
+          <p class="product-name">Oversized Void Jacket</p>
+          <div class="product-meta"><span class="product-price">€ 340</span><button class="product-add">+ Add</button></div>
+        </div>
+      </article>
+      <article class="product-card">
+        <div class="product-img" data-item="02"><div class="product-img-inner" style="background:linear-gradient(160deg,#161616,#111)"></div><div class="product-overlay"></div><span class="product-tag">Limited</span></div>
+        <div class="product-info">
+          <p class="product-name">Deconstructed Trousers</p>
+          <div class="product-meta"><span class="product-price">€ 210</span><button class="product-add">+ Add</button></div>
+        </div>
+      </article>
+      <article class="product-card">
+        <div class="product-img" data-item="03"><div class="product-img-inner" style="background:linear-gradient(160deg,#181818,#0e0e0e)"></div><div class="product-overlay"></div></div>
+        <div class="product-info">
+          <p class="product-name">Raw Hem Shirt</p>
+          <div class="product-meta"><span class="product-price">€ 165</span><button class="product-add">+ Add</button></div>
+        </div>
+      </article>
+      <article class="product-card">
+        <div class="product-img" data-item="04"><div class="product-img-inner"></div><div class="product-overlay"></div><span class="product-tag">Sold out</span></div>
+        <div class="product-info">
+          <p class="product-name">Archive Cargo Vest</p>
+          <div class="product-meta"><span class="product-price">€ 290</span><button class="product-add">+ Add</button></div>
+        </div>
+      </article>
+      <article class="product-card">
+        <div class="product-img" data-item="05"><div class="product-img-inner" style="background:linear-gradient(160deg,#151515,#0c0c0c)"></div><div class="product-overlay"></div><span class="product-tag">New</span></div>
+        <div class="product-info">
+          <p class="product-name">Technical Long Coat</p>
+          <div class="product-meta"><span class="product-price">€ 520</span><button class="product-add">+ Add</button></div>
+        </div>
+      </article>
+      <article class="product-card">
+        <div class="product-img" data-item="06"><div class="product-img-inner"></div><div class="product-overlay"></div></div>
+        <div class="product-info">
+          <p class="product-name">Utility Harness</p>
+          <div class="product-meta"><span class="product-price">€ 140</span><button class="product-add">+ Add</button></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="manifesto" id="about">
+    <div>
+      <h2 class="manifesto-title">DESIGN<br>FROM THE<br><em>VOID</em></h2>
+      <div class="manifesto-stat">
+        <div><p class="stat-num">01</p><p class="stat-label">Archive drop</p></div>
+        <div><p class="stat-num">48</p><p class="stat-label">Total pieces</p></div>
+        <div><p class="stat-num">∞</p><p class="stat-label">Zero waste</p></div>
+      </div>
+    </div>
+    <div class="manifesto-body">
+      <p>VOID was born from a refusal — a refusal to accept <strong>trend cycles, seasonal collections, and the noise</strong> of the modern fashion industry.</p>
+      <div class="manifesto-line"></div>
+      <p>Each piece is constructed from surplus materials and deadstock fabric. Every silhouette is tested across gender and body type. We create clothing that <strong>outlasts everything else in your wardrobe.</strong></p>
+      <p>Archive Drop 01 is a collection of 48 pieces, each numbered. When they are gone, they are gone.</p>
+    </div>
+  </section>
+
+  <section id="categories">
+    <div class="section-header">
+      <p class="section-label">03 — Browse</p>
+      <h2 class="section-title">Categories</h2>
+    </div>
+    <div class="categories">
+      <div class="cat-item"><p class="cat-num">01</p><p class="cat-name">Outerwear</p><p class="cat-count">12 pieces</p></div>
+      <div class="cat-item"><p class="cat-num">02</p><p class="cat-name">Tops</p><p class="cat-count">18 pieces</p></div>
+      <div class="cat-item"><p class="cat-num">03</p><p class="cat-name">Bottoms</p><p class="cat-count">10 pieces</p></div>
+      <div class="cat-item"><p class="cat-num">04</p><p class="cat-name">Accessories</p><p class="cat-count">8 pieces</p></div>
+    </div>
+  </section>
+
+  <section class="newsletter" id="contact">
+    <p class="newsletter-eyebrow">— Stay in the archive</p>
+    <h2 class="newsletter-title">Drop alerts.</h2>
+    <p class="newsletter-sub">No weekly emails. No spam. Just a single notification when the next drop goes live.</p>
+    <div class="newsletter-form">
+      <input type="email" class="newsletter-input" placeholder="your@email.com" />
+      <button class="newsletter-btn">Notify me</button>
+    </div>
+  </section>
+
+  <footer>
+    <p class="footer-logo">VOID</p>
+    <p class="footer-copy">© 2026 VOID Archive. All rights reserved.</p>
+    <ul class="footer-links">
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Terms</a></li>
+      <li><a href="#">Shipping</a></li>
+      <li><a href="#">Returns</a></li>
+    </ul>
+  </footer>
+
+</body>
+</html>
